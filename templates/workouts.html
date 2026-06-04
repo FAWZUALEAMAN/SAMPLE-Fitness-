@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}Workouts | AuraFit - Elite Training Routines{% endblock %}
+
+{% block content %}
+<section class="section-header">
+    <span class="badge">AuraFit Training Club</span>
+    <h1>Elite <span class="text-gradient">Workout Library</span></h1>
+    <p>Select your goal, choose a curated routine, and start your training journey today.</p>
+</section>
+
+<!-- Filter System -->
+<div class="filter-container">
+    <button class="filter-btn active" data-filter="all">All Exercises</button>
+    <button class="filter-btn" data-filter="strength"><i class="fa-solid fa-dumbbell"></i> Strength</button>
+    <button class="filter-btn" data-filter="cardio"><i class="fa-solid fa-bolt"></i> Cardio / HIIT</button>
+    <button class="filter-btn" data-filter="flexibility"><i class="fa-solid fa-person-praying"></i> Flexibility & Yoga</button>
+</div>
+
+<!-- Workouts Grid -->
+<div class="workouts-grid">
+    <!-- Card 1 -->
+    <div class="workout-card glass" data-category="strength">
+        <div class="workout-badge strength">Strength</div>
+        <div class="workout-image-placeholder strength-bg">
+            <i class="fa-solid fa-dumbbell large-icon"></i>
+        </div>
+        <div class="workout-details">
+            <h3>Full-Body Hypertrophy</h3>
+            <p>Target all main muscle groups using progressive resistance to stimulate growth and endurance.</p>
+            <div class="workout-stats">
+                <span><i class="fa-solid fa-clock"></i> 45 mins</span>
+                <span><i class="fa-solid fa-fire"></i> 380 kcal</span>
+                <span><i class="fa-solid fa-layer-group"></i> Intermediate</span>
+            </div>
+            <button class="btn btn-secondary btn-block start-workout-btn" data-workout="Full-Body Hypertrophy">View Plan</button>
+        </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="workout-card glass" data-category="cardio">
+        <div class="workout-badge cardio">Cardio</div>
+        <div class="workout-image-placeholder cardio-bg">
+            <i class="fa-solid fa-bolt large-icon"></i>
+        </div>
+        <div class="workout-details">
+            <h3>Metabolic HIIT Burn</h3>
+            <p>High intensity interval intervals structured to maximize fat burn and elevate metabolic rate.</p>
+            <div class="workout-stats">
+                <span><i class="fa-solid fa-clock"></i> 25 mins</span>
+                <span><i class="fa-solid fa-fire"></i> 450 kcal</span>
+                <span><i class="fa-solid fa-layer-group"></i> Advanced</span>
+            </div>
+            <button class="btn btn-secondary btn-block start-workout-btn" data-workout="Metabolic HIIT Burn">View Plan</button>
+        </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="workout-card glass" data-category="flexibility">
+        <div class="workout-badge flexibility">Flexibility</div>
+        <div class="workout-image-placeholder yoga-bg">
+            <i class="fa-solid fa-person-praying"></i>
+        </div>
+        <div class="workout-details">
+            <h3>Vinyasa Flow Harmony</h3>
+            <p>Enhance flexibility, range of motion, and balance while calming your mental state.</p>
+            <div class="workout-stats">
+                <span><i class="fa-solid fa-clock"></i> 30 mins</span>
+                <span><i class="fa-solid fa-fire"></i> 180 kcal</span>
+                <span><i class="fa-solid fa-layer-group"></i> Beginner</span>
+            </div>
+            <button class="btn btn-secondary btn-block start-workout-btn" data-workout="Vinyasa Flow Harmony">View Plan</button>
+        </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="workout-card glass" data-category="strength">
+        <div class="workout-badge strength">Strength</div>
+        <div class="workout-image-placeholder strength-bg">
+            <i class="fa-solid fa-person-running"></i>
+        </div>
+        <div class="workout-details">
+            <h3>Core Shredder</h3>
+            <p>Intense isolation routine targeting the rectus abdominis, obliques, and stabilizer muscles.</p>
+            <div class="workout-stats">
+                <span><i class="fa-solid fa-clock"></i> 15 mins</span>
+                <span><i class="fa-solid fa-fire"></i> 150 kcal</span>
+                <span><i class="fa-solid fa-layer-group"></i> All Levels</span>
+            </div>
+            <button class="btn btn-secondary btn-block start-workout-btn" data-workout="Core Shredder">View Plan</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal / Detail Viewer overlay -->
+<div id="workout-modal" class="modal hidden">
+    <div class="modal-content glass">
+        <span class="close-modal">&times;</span>
+        <h2 id="modal-title">Workout Title</h2>
+        <div class="modal-body">
+            <p id="modal-description">Exercises and sets list here...</p>
+            <div id="modal-routines" class="routines-list">
+                <!-- Javascript will inject workout steps -->
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AuraFit - Elevate Your Lifestyle{% endblock %}</title>
+    <meta name="description" content="Track your workouts, plan your nutrition, and check your BMI with AuraFit's interactive dashboard.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <!-- Background glowing orbs for premium aesthetics -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="{{ url_for('home') }}">
+                    <span class="logo-accent">Aura</span>Fit
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li>
+                    <a href="{{ url_for('home') }}" class="{% if active_page == 'home' %}active{% endif %}">
+                        <i class="fa-solid fa-chart-line"></i> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('workouts') }}" class="{% if active_page == 'workouts' %}active{% endif %}">
+                        <i class="fa-solid fa-dumbbell"></i> Workouts
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ url_for('nutrition') }}" class="{% if active_page == 'nutrition' %}active{% endif %}">
+                        <i class="fa-solid fa-apple-whole"></i> Nutrition
+                    </a>
+                </li>
+            </ul>
+            <div class="nav-cta">
+                <button class="btn btn-primary" onclick="window.location.hash='#tracker'">Track Today</button>
+            </div>
+            <button class="mobile-toggle" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="logo-accent">Aura</span>Fit
+                <p>Redefining your physical potential through data-driven fitness trackers & elite workout architectures.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="{{ url_for('home') }}">Dashboard</a></li>
+                    <li><a href="{{ url_for('workouts') }}">Workouts</a></li>
+                    <li><a href="{{ url_for('nutrition') }}">Nutrition & Meals</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>Connect With Us</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AuraFit. Designed for Elite Lifestyles. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- App Scripts -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

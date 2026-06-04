@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | AuraFit - Elevate Your Lifestyle{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hero-text">
+        <span class="badge">AuraFit Premium Experience</span>
+        <h1>Sculpt Your Body, <br><span class="text-gradient">Define Your Future</span></h1>
+        <p>A smart, elegant fitness tracking platform designed to keep your metrics synchronized, your workouts optimized, and your lifestyle energized.</p>
+        <div class="hero-actions">
+            <a href="#tracker" class="btn btn-primary">Start Tracking</a>
+            <a href="{{ url_for('workouts') }}" class="btn btn-secondary">Explore Workouts</a>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="hero-card glass">
+            <div class="card-icon"><i class="fa-solid fa-fire text-gradient"></i></div>
+            <h3>Daily Target</h3>
+            <p class="target-stat"><span id="target-calories">650</span> kcal</p>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="today-burn-progress" style="width: 60%"></div>
+            </div>
+            <p class="progress-label">Active Calorie Burn Goal</p>
+        </div>
+    </div>
+</section>
+
+<!-- Dashboard Stats & Tracker Grid -->
+<section id="tracker" class="dashboard-grid">
+    <!-- Tracking Controls -->
+    <div class="card glass tracker-card">
+        <div class="card-header">
+            <h2><i class="fa-solid fa-pen-to-square text-accent"></i> Log Today's Metrics</h2>
+            <p>Update your achievements below to keep your streak alive.</p>
+        </div>
+        <form id="activity-form" class="metric-form">
+            <div class="form-group">
+                <label for="step-input"><i class="fa-solid fa-shoe-prints"></i> Steps Walked</label>
+                <input type="number" id="step-input" placeholder="e.g. 8000" min="0" required>
+            </div>
+            <div class="form-group">
+                <label for="water-input"><i class="fa-solid fa-glass-water"></i> Water Intake (ml)</label>
+                <input type="number" id="water-input" placeholder="e.g. 2500" min="0" required>
+            </div>
+            <div class="form-group">
+                <label for="minutes-input"><i class="fa-solid fa-clock"></i> Active Minutes</label>
+                <input type="number" id="minutes-input" placeholder="e.g. 45" min="0" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Save Metrics</button>
+        </form>
+    </div>
+
+    <!-- Live Performance Visualizer -->
+    <div class="card glass results-card">
+        <div class="card-header">
+            <h2><i class="fa-solid fa-square-poll-vertical text-accent"></i> Activity Performance</h2>
+            <p>Realtime analysis of today's achievements.</p>
+        </div>
+        <div class="stats-container">
+            <div class="stat-box">
+                <div class="stat-icon"><i class="fa-solid fa-shoe-prints"></i></div>
+                <div class="stat-details">
+                    <span class="stat-title">Steps</span>
+                    <h3 id="display-steps">0 / 10,000</h3>
+                    <div class="progress-bar-container mini"><div class="progress-bar" id="steps-progress" style="width: 0%"></div></div>
+                </div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-icon"><i class="fa-solid fa-glass-water"></i></div>
+                <div class="stat-details">
+                    <span class="stat-title">Water Intake</span>
+                    <h3 id="display-water">0 / 3,000 ml</h3>
+                    <div class="progress-bar-container mini"><div class="progress-bar" id="water-progress" style="width: 0%"></div></div>
+                </div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-icon"><i class="fa-solid fa-fire"></i></div>
+                <div class="stat-details">
+                    <span class="stat-title">Active Time</span>
+                    <h3 id="display-minutes">0 / 60 mins</h3>
+                    <div class="progress-bar-container mini"><div class="progress-bar" id="minutes-progress" style="width: 0%"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Interactive Tools Section -->
+<section class="tools-section">
+    <div class="card glass bmi-card">
+        <div class="tools-info">
+            <h2>Calculate Your <span class="text-gradient">BMI</span></h2>
+            <p>Body Mass Index is a helpful starting metric to guide your fitness regimen. Input your stats below to get instant feedback.</p>
+        </div>
+        <div class="tools-calculator">
+            <div class="calc-row">
+                <div class="form-group">
+                    <label for="bmi-weight">Weight (kg)</label>
+                    <input type="number" id="bmi-weight" placeholder="e.g. 70" required>
+                </div>
+                <div class="form-group">
+                    <label for="bmi-height">Height (cm)</label>
+                    <input type="number" id="bmi-height" placeholder="e.g. 175" required>
+                </div>
+            </div>
+            <button id="btn-calc-bmi" class="btn btn-primary btn-block">Compute Index</button>
+
+            <!-- BMI Result Display -->
+            <div id="bmi-result-box" class="bmi-result hidden">
+                <div class="bmi-score">
+                    <span>Your BMI</span>
+                    <h2 id="bmi-value">22.4</h2>
+                </div>
+                <div class="bmi-feedback">
+                    <span id="bmi-category" class="bmi-badge">Normal</span>
+                    <p id="bmi-description">You are in a healthy weight range. Keep active and eat clean!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
